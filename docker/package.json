@@ -2,7 +2,13 @@
   "name": "diffkit-docker",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@10.15.0",
   "dependencies": {
     "miniflare": "4.20260730.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "workerd"
+    ]
   }
 }

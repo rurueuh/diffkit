@@ -18,9 +18,11 @@ RUN cd apps/dashboard \
  && find dist -name '*.map' -delete
 
 FROM node:24.22.2-bookworm-slim AS deps
+ENV CI=1
+RUN corepack enable
 WORKDIR /app
-COPY docker/package.json docker/package-lock.json ./
-RUN npm ci --omit=dev --no-audit --no-fund
+COPY docker/package.json docker/pnpm-lock.yaml ./
+RUN pnpm install --prod --frozen-lockfile
 
 FROM node:24.22.2-bookworm-slim
 RUN apt-get update \
