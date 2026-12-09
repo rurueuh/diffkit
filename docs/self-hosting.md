@@ -6,6 +6,9 @@ Cloudflare account: the first `void deploy` creates the Worker and all three
 resources, applies the database migrations and schedules the maintenance cron.
 Nothing is hosted by Void.
 
+To run it on your own server instead, without a Cloudflare account, use the
+Docker image: see [docker/README.md](../docker/README.md).
+
 You need a Cloudflare account, a GitHub account
 to own the OAuth App and GitHub App, Node 24.22+ and pnpm 10.
 

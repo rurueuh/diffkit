@@ -13,7 +13,7 @@ A fast, design-first GitHub dashboard for developers who want to stay on top of 
 - **PR Diff Viewer** — Review pull request changes with inline comments
 - **Dark Mode** — Full dark mode support out of the box
 - **Fast** — Deployed on Cloudflare Workers at the edge
-- **Self-hostable** — One `void deploy` creates the Worker, D1, KV and R2 in your own Cloudflare account ([docs/self-hosting.md](docs/self-hosting.md))
+- **Self-hostable** — One `void deploy` creates the Worker, D1, KV and R2 in your own Cloudflare account ([docs/self-hosting.md](docs/self-hosting.md)), or run it on your own server with Docker ([docker/README.md](docker/README.md))
 
 ## Tech Stack
 

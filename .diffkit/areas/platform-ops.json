@@ -13,7 +13,9 @@
     "{scripts,.github,.husky,docs}/**",
     "{turbo.json,biome.json{,c},README.md,CONTRIBUTING.md,LICENSE,paseo.json,pnpm-workspace.yaml,.node-version,.gitignore}",
     "packages/typescript-config/**",
-    "AGENTS.md"
+    "AGENTS.md",
+    "docker/**",
+    ".dockerignore"
   ],
   "flow": [
     {
@@ -66,7 +68,7 @@
     },
     {
       "name": "CI workflows",
-      "summary": "Eight workflows: PR Checks, E2E, Dev Smoke, D1 migration check, product map check, production deploy, production alerts and extension publish.",
+      "summary": "Nine workflows: PR Checks, E2E, Dev Smoke, D1 migration check, product map check, Docker image, production deploy, production alerts and extension publish.",
       "path": ".github/workflows/pr-checks.yml"
     },
     {
@@ -93,6 +95,11 @@
       "name": "GitHub app setup",
       "summary": "pnpm setup:github registers a local GitHub App from a manifest with the hosted app's permissions, takes the OAuth App's ID and secret, and writes .env.",
       "path": "scripts/setup-github.mjs"
+    },
+    {
+      "name": "Docker image",
+      "summary": "Runs the same Worker on workerd through Miniflare, with D1, KV and R2 on a volume, for servers without Cloudflare. It applies migrations and runs the cron itself.",
+      "path": "docker/server.mjs"
     }
   ],
   "dependsOn": ["storage", "emulator"],
